@@ -24,3 +24,6 @@ dist-ssr
 
 # misc
 .DS_Store
+
+# TypeScript incremental build info
+*.tsbuildinfo

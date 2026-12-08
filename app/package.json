@@ -1,6 +1,7 @@
 {
   "name": "stomp",
   "private": true,
+  "packageManager": "pnpm@10.34.9",
   "type": "module",
   "imports": {
     "#/*": "./src/*"
@@ -10,7 +11,7 @@
     "build": "cf build",
     "preview": "vite preview",
     "deploy": "cf deploy",
-    "typecheck": "cf workers types && tsc -p tsconfig.json && tsc -p tsconfig.worker.json",
+    "typecheck": "cf workers types && tsc -p tsconfig.app.json && tsc -p tsconfig.worker.json",
     "generate": "drizzle-kit generate",
     "migrate:local": "wrangler d1 migrations apply stomp --local --persist-to .cloudflare/state",
     "migrate:remote": "wrangler d1 migrations apply stomp --remote",
