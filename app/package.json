@@ -29,6 +29,7 @@
     "@tanstack/react-query": "^5.108.6",
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-router-devtools": "1.167.5",
+    "cheerio": "^1.2.0",
     "drizzle-orm": "1.0.0-rc.6",
     "hono": "^5.0.0",
     "react": "^19.2.0",
