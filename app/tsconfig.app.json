@@ -5,18 +5,21 @@
     "target": "ES2022",
     "jsx": "react-jsx",
     "module": "ESNext",
+    // TODO: add a "#shared/*" alias (here, in tsconfig.worker.json and in
+    // package.json "imports") so both halves stop importing '../../shared/types'
     "paths": {
-      "#/*": ["./src/*"],
-      "@/*": ["./src/*"],
+      "#/*": ["./src/*"]
     },
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["vite/client"],
 
     /* Bundler mode */
+    "composite": true,
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
-    "noEmit": true,
+    "emitDeclarationOnly": true,
+    "outDir": "./.tsbuild/app",
 
     /* Linting */
     "skipLibCheck": true,
@@ -24,6 +27,6 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true,
-  },
+    "noUncheckedSideEffectImports": true
+  }
 }

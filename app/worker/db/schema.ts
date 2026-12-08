@@ -1,6 +1,6 @@
-import { int, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { int, sqliteTable, text } from 'drizzle-orm/sqlite-core'
 
-export const dances = sqliteTable("dances", {
+export const dances = sqliteTable('dances', {
   id: int().primaryKey({ autoIncrement: true }),
   name: text().notNull(),
-});
+})

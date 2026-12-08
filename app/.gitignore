@@ -27,3 +27,6 @@ dist-ssr
 
 # TypeScript incremental build info
 *.tsbuildinfo
+
+# Declarations emitted by `pnpm typecheck` (project references need an outDir)
+.tsbuild

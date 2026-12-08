@@ -3,20 +3,22 @@
     "target": "ESNext",
     "module": "Preserve",
     "moduleResolution": "Bundler",
+    "composite": true,
     "strict": true,
-    "noEmit": true,
+    "emitDeclarationOnly": true,
+    "outDir": "./.tsbuild/worker",
     "allowImportingTsExtensions": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
     "types": [],
-    "lib": ["ESNext"],
+    "lib": ["ESNext"]
   },
   "include": [
     "worker",
     "cloudflare.config.ts",
     "drizzle.config.ts",
     ".cloudflare/types",
-    "shared",
-  ],
+    "shared"
+  ]
 }

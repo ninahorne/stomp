@@ -2,9 +2,7 @@
   "version": "7",
   "dialect": "sqlite",
   "id": "21c821bb-7d97-4e6e-a6e6-95ba632b8590",
-  "prevIds": [
-    "00000000-0000-0000-0000-000000000000"
-  ],
+  "prevIds": ["00000000-0000-0000-0000-000000000000"],
   "ddl": [
     {
       "name": "dances",
@@ -33,9 +31,7 @@
     {
       "table": "dances",
       "name": "dances_pk",
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "entityType": "pks"
     }

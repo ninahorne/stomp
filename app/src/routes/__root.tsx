@@ -5,6 +5,8 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import '../styles.css'
 
+// TODO: add an errorComponent here too. A render-time throw that escapes a
+// leaf route's errorComponent currently unmounts the whole app (white screen)
 export const Route = createRootRoute({
   component: RootComponent,
 })
