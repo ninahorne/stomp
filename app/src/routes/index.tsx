@@ -54,7 +54,7 @@ function Home() {
             <Table.Content aria-label="Team members" className="min-w-150">
               <Table.Header>
                 <Table.Column isRowHeader>Dance Name</Table.Column>
-                <Table.Column>Credit</Table.Column>
+                <Table.Column>Choreographer</Table.Column>
                 <Table.Column>Link</Table.Column>
                 <Table.Column>Actions</Table.Column>
               </Table.Header>
