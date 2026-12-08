@@ -1,16 +1,10 @@
 import { Hono } from "hono";
-import { cors } from "hono/cors";
 import { drizzle } from "drizzle-orm/d1";
 import { dances } from "./db/schema";
 
-const app = new Hono<{ Bindings: Env }>();
-
-app.use(
-  "*",
-  cors({
-    origin: ["http://localhost:3000"],
-  }),
-);
+// Every route here lives under /api. All other paths are served
+// from the React app's static files (see cloudflare.config.ts).
+const app = new Hono<{ Bindings: Env }>().basePath("/api");
 
 app.get("/library", async (c) => {
   const db = drizzle(c.env.DB);

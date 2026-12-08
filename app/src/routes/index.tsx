@@ -7,8 +7,8 @@ function Home() {
   const { data: dances } = useQuery({
     queryKey: ['dances'],
     queryFn: () =>
-      fetch(`${import.meta.env.VITE_API_URL}/library`).then((res) => {
-        if (!res.ok) throw new Error(`GET /library failed: ${res.status}`)
+      fetch("/api/library").then((res) => {
+        if (!res.ok) throw new Error(`GET /api/library failed: ${res.status}`)
         return res.json() as Promise<Array<{ id: number; name: string }>>
       }),
   })

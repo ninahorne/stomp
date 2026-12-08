@@ -1,6 +1,10 @@
+packages:
+  - .
 onlyBuiltDependencies:
   - esbuild
+  - lightningcss
   - workerd
 allowBuilds:
   esbuild: true
+  lightningcss: true
   workerd: true

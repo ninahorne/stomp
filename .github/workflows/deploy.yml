@@ -1,17 +1,17 @@
-name: Deploy API
+name: Deploy
 
 on:
   push:
     branches: [main]
     paths:
-      - "api/**"
+      - "app/**"
       - ".nvmrc"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 # Never run two deploys at once; a newer push waits for the current one to finish.
 concurrency:
-  group: deploy-api
+  group: deploy
   cancel-in-progress: false
 
 jobs:
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: api
+        working-directory: app
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -34,12 +34,13 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
-          cache-dependency-path: api/pnpm-lock.yaml
+          cache-dependency-path: app/pnpm-lock.yaml
 
       - run: pnpm install --frozen-lockfile
 
-      # Fail before touching the database if the code doesn't compile.
+      # Fail before touching the database if the code doesn't compile or lint.
       - run: pnpm typecheck
+      - run: pnpm lint
       - run: pnpm build
 
       # Migrations first, so the new code never runs against old tables.
