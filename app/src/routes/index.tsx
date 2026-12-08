@@ -1,5 +1,6 @@
 import copperKnob from '#/queries/copperKnob.ts'
-import { Input, Table } from '@heroui/react'
+import { PlusIcon } from '@heroicons/react/24/solid/esm/index'
+import { Button, Input, Table } from '@heroui/react'
 import { useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
@@ -40,6 +41,7 @@ function Home() {
               <Table.Column isRowHeader>Dance Name</Table.Column>
               <Table.Column>Credit</Table.Column>
               <Table.Column>Link</Table.Column>
+              <Table.Column>Actions</Table.Column>
             </Table.Header>
             <Table.Body>
               {dances?.map((dance) => {
@@ -58,6 +60,16 @@ function Home() {
                       >
                         Cooper Knob
                       </a>
+                    </Table.Cell>
+                    <Table.Cell>
+                      <Button
+                        isIconOnly
+                        aria-label="Add to library"
+                        size="sm"
+                        variant="primary"
+                      >
+                        <PlusIcon />
+                      </Button>{' '}
                     </Table.Cell>
                   </Table.Row>
                 )
