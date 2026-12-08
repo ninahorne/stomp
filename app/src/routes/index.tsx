@@ -17,7 +17,6 @@ function Home() {
     enabled: !!searchTerm,
   })
 
-  console.log({ dances })
   return (
     <div className="p-8">
       <h1 className="text-4xl font-bold">Test!!!</h1>

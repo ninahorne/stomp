@@ -1,10 +1,13 @@
 import * as cheerio from 'cheerio'
+import type { SearchCopperKnobResult } from '../../shared/types'
 
-const COPPER_KNOB_URL = 'https://www.copperknob.co.uk/'
+const COPPER_KNOB_BASE_URL = 'https://www.copperknob.co.uk/'
 
-const searchCopperKnob = async (searchQuery: string) => {
+const searchCopperKnob = async (
+  searchQuery: string,
+): Promise<SearchCopperKnobResult> => {
   const res = await fetch(
-    `${COPPER_KNOB_URL}/search?Search=${encodeURI(searchQuery)}`,
+    `${COPPER_KNOB_BASE_URL}/search?Search=${encodeURI(searchQuery)}`,
     {
       headers: { 'User-Agent': 'StompScraper/1.0 (nina.horne@hey.com)' },
     },
@@ -29,8 +32,7 @@ const searchCopperKnob = async (searchQuery: string) => {
 
       return {
         title: link.find('.listTitleColor1').text().replace(/\s+/g, ' ').trim(),
-        url: new URL(link.attr('href') ?? '', 'https://www.copperknob.co.uk')
-          .href,
+        url: new URL(link.attr('href') ?? '', COPPER_KNOB_BASE_URL).href,
         choreographer: match?.[1] ?? credit,
         country: match?.[2] ?? null,
         date: match?.[3] ?? null,

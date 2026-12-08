@@ -10,7 +10,13 @@
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
     "types": [],
-    "lib": ["ESNext"]
+    "lib": ["ESNext"],
   },
-  "include": ["worker", "cloudflare.config.ts", "drizzle.config.ts", ".cloudflare/types"]
+  "include": [
+    "worker",
+    "cloudflare.config.ts",
+    "drizzle.config.ts",
+    ".cloudflare/types",
+    "shared",
+  ],
 }

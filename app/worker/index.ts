@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 import { drizzle } from 'drizzle-orm/d1'
 import { dances } from './db/schema'
-import { searchCopperKnob } from './scrapers/searchCopperKnob'
+import { searchCopperKnob } from './search/searchCopperKnob'
 
 // Every route here lives under /api. All other paths are served
 // from the React app's static files (see cloudflare.config.ts).
