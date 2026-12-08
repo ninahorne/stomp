@@ -51,7 +51,8 @@
   --field-radius: 0.125rem;
 
   /* Font Family */
-  /* Make sure to load Figtree font in your app */
+  /* Figtree is loaded in src/main.tsx via @fontsource-variable/figtree */
+  --font-figtree: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-figtree);
 }
 
