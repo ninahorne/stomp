@@ -1,5 +1,5 @@
 import copperKnob from '#/queries/copperKnob.ts'
-import { Input } from '@heroui/react'
+import { Input, Table } from '@heroui/react'
 import { useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
@@ -26,29 +26,46 @@ function Home() {
   // Right now both render an empty <ul>, as does a broken scraper selector
 
   return (
-    <div className="p-8">
+    <div className="p-8 flex flex-col gap-8">
       <h1 className="text-4xl font-bold">Search Copper Knob</h1>
       <Input
         value={searchTerm}
         // TODO: debounce this
         onChange={(e) => setSearchTerm(e.target.value)}
       />
-      <ul>
-        {dances?.map((dance) => {
-          return (
-            <li key={dance.url}>
-              <a
-                className="underline"
-                target="_blank"
-                rel="noopener noreferrer"
-                href={dance.url}
-              >
-                {dance.title}
-              </a>
-            </li>
-          )
-        })}
-      </ul>
+      <Table>
+        <Table.ScrollContainer>
+          <Table.Content aria-label="Team members" className="min-w-150">
+            <Table.Header>
+              <Table.Column isRowHeader>Dance Name</Table.Column>
+              <Table.Column>Credit</Table.Column>
+              <Table.Column>Link</Table.Column>
+            </Table.Header>
+            <Table.Body>
+              {dances?.map((dance) => {
+                return (
+                  <Table.Row key={dance.url}>
+                    <Table.Cell>{dance.title}</Table.Cell>
+                    <Table.Cell>
+                      {dance.choreographer} | {dance.country} | {dance.date}
+                    </Table.Cell>
+                    <Table.Cell>
+                      <a
+                        className="underline"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href={dance.url}
+                      >
+                        Cooper Knob
+                      </a>
+                    </Table.Cell>
+                  </Table.Row>
+                )
+              })}
+            </Table.Body>
+          </Table.Content>
+        </Table.ScrollContainer>
+      </Table>
     </div>
   )
 }
