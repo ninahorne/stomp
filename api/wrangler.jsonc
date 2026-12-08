@@ -6,9 +6,11 @@
   "compatibility_flags": ["nodejs_compat"],
   "d1_databases": [
     {
-      "binding": "stomp",
+      "binding": "DB",
       "database_name": "stomp",
-      "database_id": "6190a1a6-06c4-4806-b0d8-a302c6fc03e6"
-    }
-  ]
+      "database_id": "6190a1a6-06c4-4806-b0d8-a302c6fc03e6",
+      "migrations_dir": "migrations",
+      "migrations_pattern": "migrations/*/migration.sql",
+    },
+  ],
 }

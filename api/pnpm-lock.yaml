@@ -17,12 +17,9 @@ importers:
       hono:
         specifier: ^5.0.0
         version: 5.0.0
-      wrangler:
-        specifier: ^4.171.1
-        version: 4.171.1
     devDependencies:
       '@cloudflare/vite-plugin':
-        specifier: ^2.0.0-rc.10
+        specifier: ^2.0.0-rc.0
         version: 2.0.0-rc.10(vite@8.4.1(esbuild@0.28.2)(tsx@4.23.15))(workerd@1.20261203.1)
       '@hono/cli':
         specifier: ^1.0.0
@@ -42,6 +39,9 @@ importers:
       vite:
         specifier: ^8.3.0
         version: 8.4.1(esbuild@0.28.2)(tsx@4.23.15)
+      wrangler:
+        specifier: ^4.171.1
+        version: 4.171.1
 
 packages:
 
