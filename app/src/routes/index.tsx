@@ -1,6 +1,6 @@
 import copperKnob from '#/queries/copperKnob.ts'
 import { PlusIcon } from '@heroicons/react/24/solid/esm/index'
-import { Button, Input, Table, Surface } from '@heroui/react'
+import { Button, Table, Surface, SearchField, Label } from '@heroui/react'
 import { useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
@@ -29,12 +29,20 @@ function Home() {
   return (
     <div className="p-8 flex flex-col gap-8">
       <h1 className="text-4xl font-bold">Add Songs From Copper Knob</h1>
-      <Input
+
+      <SearchField
+        name="search"
         value={searchTerm}
-        placeholder="Search..."
-        // TODO: debounce this
-        onChange={(e) => setSearchTerm(e.target.value)}
-      />
+        onChange={(value) => setSearchTerm(value)}
+      >
+        <Label>Search</Label>
+        <SearchField.Group>
+          <SearchField.SearchIcon />
+          <SearchField.Input className="w-70" placeholder="Search..." />
+          <SearchField.ClearButton />
+        </SearchField.Group>
+      </SearchField>
+
       {!dances && (
         <Surface
           className="flex min-w-[320px] flex-col gap-3 rounded-3xl p-6"
