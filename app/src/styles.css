@@ -1,10 +1,19 @@
 @import 'tailwindcss';
 @import '@heroui/styles';
 
+@theme {
+  /* Stomp Shack brand */
+  --color-brand: oklch(43% 0.155 27); /* #9c1f21 */
+  --color-pop: oklch(60.5% 0.228 9); /* #ed1b68 */
+  --color-ice: oklch(86.5% 0.031 232); /* #c4dbe9 */
+
+  /* Figtree Variable is loaded in src/main.tsx */
+  --font-figtree:
+    'Figtree Variable', 'Figtree', ui-sans-serif, system-ui, sans-serif;
+}
+
 /*
  * HeroUI Theme Customization
- * Add this to your global.css after importing @heroui/styles
- * Only includes variables users need to customize
  * @see https://heroui.com/docs/react/getting-started/theming
  */
 
@@ -14,84 +23,80 @@
 [data-theme='light'],
 [data-theme='default'] {
   /* Theme Colors (Light Mode) */
-  --accent: oklch(45.32% 0.1607 25.83);
-  --accent-foreground: oklch(99.11% 0 0);
-  --background: oklch(97.02% 0.012 25.83);
-  --border: oklch(90% 0.012 25.83);
-  --danger: oklch(65.32% 0.2384 358.38);
-  --danger-foreground: oklch(99.11% 0 0);
-  --default: oklch(94% 0.012 25.83);
-  --default-foreground: oklch(21.03% 0.0059 25.83);
-  --field-background: oklch(100% 0.006 25.83);
+  --accent: oklch(55% 0.215 9);
+  --accent-foreground: oklch(99% 0.004 232);
+  --background: oklch(97.6% 0.01 232);
+  --border: oklch(89% 0.018 232);
+  --danger: oklch(43% 0.155 27);
+  --danger-foreground: oklch(99% 0.004 232);
+  --default: oklch(93.6% 0.014 232);
+  --default-foreground: oklch(21% 0.02 25);
+  --field-background: oklch(100% 0.003 232);
   --field-border: transparent;
-  --field-foreground: oklch(21.03% 0.012 25.83);
-  --field-placeholder: oklch(55.17% 0.024 25.83);
-  --focus: oklch(45.32% 0.1607 25.83);
-  --foreground: oklch(21.03% 0.012 25.83);
-  --muted: oklch(55.17% 0.024 25.83);
-  --overlay: oklch(100% 0.0036 25.83);
-  --overlay-foreground: oklch(21.03% 0.012 25.83);
-  --scrollbar: oklch(87.1% 0.012 25.83);
-  --segment: oklch(100% 0.012 25.83);
-  --segment-foreground: oklch(21.03% 0.012 25.83);
-  --separator: oklch(92% 0.012 25.83);
-  --success: oklch(73.29% 0.1981 123.45);
-  --success-foreground: oklch(21.03% 0.0059 123.45);
-  --surface: oklch(100% 0.006 25.83);
-  --surface-foreground: oklch(21.03% 0.012 25.83);
-  --surface-secondary: oklch(95.24% 0.0096 25.83);
-  --surface-secondary-foreground: oklch(21.03% 0.012 25.83);
-  --surface-tertiary: oklch(93.73% 0.0096 25.83);
-  --surface-tertiary-foreground: oklch(21.03% 0.012 25.83);
-  --warning: oklch(78.19% 0.1623 44.97);
-  --warning-foreground: oklch(21.03% 0.0059 44.97);
+  --field-foreground: oklch(21% 0.02 25);
+  --field-placeholder: oklch(56% 0.02 240);
+  --focus: oklch(55% 0.215 9);
+  --foreground: oklch(21% 0.02 25);
+  --muted: oklch(52% 0.02 240);
+  --overlay: oklch(99.4% 0.004 232);
+  --overlay-foreground: oklch(21% 0.02 25);
+  --scrollbar: oklch(82% 0.025 232);
+  --segment: oklch(99.4% 0.006 232);
+  --segment-foreground: oklch(21% 0.02 25);
+  --separator: oklch(91.5% 0.014 232);
+  --success: oklch(68% 0.145 150);
+  --success-foreground: oklch(19% 0.03 150);
+  --surface: oklch(99.4% 0.005 232);
+  --surface-foreground: oklch(21% 0.02 25);
+  --surface-secondary: oklch(95.6% 0.012 232);
+  --surface-secondary-foreground: oklch(21% 0.02 25);
+  --surface-tertiary: oklch(93.4% 0.016 232);
+  --surface-tertiary-foreground: oklch(21% 0.02 25);
+  --warning: oklch(79% 0.14 72);
+  --warning-foreground: oklch(24% 0.05 72);
 
   /* Border Radius */
-  --radius: 0.125rem;
-  --field-radius: 0.125rem;
+  --radius: 0.5rem;
+  --field-radius: 0.375rem;
 
   /* Font Family */
-  /* Make sure to load Figtree font in your app */
   --font-sans: var(--font-figtree);
 }
 
 .dark,
 [data-theme='dark'] {
   color-scheme: dark;
-  /* Theme Colors (Dark Mode) */
-  --accent: oklch(45.32% 0.1607 25.83);
-  --accent-foreground: oklch(99.11% 0 0);
-  --background: oklch(12% 0.012 25.83);
-  --border: oklch(28% 0.012 25.83);
-  --danger: oklch(59.4% 0.2014 357.27);
-  --danger-foreground: oklch(99.11% 0 0);
-  --default: oklch(27.4% 0.012 25.83);
-  --default-foreground: oklch(99.11% 0 0);
-  --field-background: oklch(21.03% 0.024 25.83);
+  --accent: oklch(63% 0.225 9);
+  --accent-foreground: oklch(99% 0.004 232);
+  --background: oklch(19% 0.009 250);
+  --border: oklch(34% 0.012 250);
+  --danger: oklch(55% 0.18 27);
+  --danger-foreground: oklch(99% 0.004 232);
+  --default: oklch(31% 0.011 250);
+  --default-foreground: oklch(96.5% 0.008 232);
+  --field-background: oklch(24.5% 0.011 250);
   --field-border: transparent;
-  --field-foreground: oklch(99.11% 0.012 25.83);
-  --field-placeholder: oklch(70.5% 0.024 25.83);
-  --focus: oklch(45.32% 0.1607 25.83);
-  --foreground: oklch(99.11% 0.012 25.83);
-  --muted: oklch(70.5% 0.024 25.83);
-  --overlay: oklch(21.03% 0.024 25.83);
-  --overlay-foreground: oklch(99.11% 0.012 25.83);
-  --scrollbar: oklch(70.5% 0.012 25.83);
-  --segment: oklch(39.64% 0.012 25.83);
-  --segment-foreground: oklch(99.11% 0.012 25.83);
-  --separator: oklch(25% 0.012 25.83);
-  --success: oklch(73.29% 0.1981 123.45);
-  --success-foreground: oklch(21.03% 0.0059 123.45);
-  --surface: oklch(21.03% 0.024 25.83);
-  --surface-foreground: oklch(99.11% 0.012 25.83);
-  --surface-secondary: oklch(25.7% 0.018 25.83);
-  --surface-secondary-foreground: oklch(99.11% 0.012 25.83);
-  --surface-tertiary: oklch(27.21% 0.018 25.83);
-  --surface-tertiary-foreground: oklch(99.11% 0.012 25.83);
-  --warning: oklch(82.03% 0.1421 48.98);
-  --warning-foreground: oklch(21.03% 0.0059 48.98);
-  --font-figtree:
-    'Figtree Variable', 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --field-foreground: oklch(96.5% 0.008 232);
+  --field-placeholder: oklch(68% 0.014 240);
+  --focus: oklch(68% 0.2 9);
+  --foreground: oklch(96.5% 0.008 232);
+  --muted: oklch(73% 0.014 240);
+  --overlay: oklch(23.5% 0.011 250);
+  --overlay-foreground: oklch(96.5% 0.008 232);
+  --scrollbar: oklch(46% 0.016 250);
+  --segment: oklch(40% 0.013 250);
+  --segment-foreground: oklch(96.5% 0.008 232);
+  --separator: oklch(30% 0.011 250);
+  --success: oklch(76% 0.16 150);
+  --success-foreground: oklch(19% 0.03 150);
+  --surface: oklch(23.5% 0.011 250);
+  --surface-foreground: oklch(96.5% 0.008 232);
+  --surface-secondary: oklch(27% 0.011 250);
+  --surface-secondary-foreground: oklch(96.5% 0.008 232);
+  --surface-tertiary: oklch(30% 0.012 250);
+  --surface-tertiary-foreground: oklch(96.5% 0.008 232);
+  --warning: oklch(82% 0.135 75);
+  --warning-foreground: oklch(22% 0.05 75);
 }
 
 * {
@@ -104,6 +109,27 @@ body,
   min-height: 100%;
 }
 
+html {
+  scrollbar-color: var(--scrollbar) transparent;
+  scrollbar-width: thin;
+}
+
 body {
   margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: color-mix(in oklab, var(--accent) 30%, transparent);
+  color: var(--foreground);
+}
+
+a {
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--accent);
 }
