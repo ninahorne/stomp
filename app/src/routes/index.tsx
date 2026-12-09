@@ -44,7 +44,6 @@ function Home() {
     isFetching,
     isSuccess,
   } = useQuery(searchCopperKnobQueryOptions(searchTerm))
-  oops
   return (
     <div className="p-8 flex flex-col gap-8">
       <h1 className="text-4xl font-bold">Add Songs From Copper Knob</h1>
