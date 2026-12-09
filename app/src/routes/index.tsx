@@ -1,15 +1,10 @@
 import SearchDancesInitialMessage from '#/components/copperKnob/SearchDancesInitialMessage/SearchDancesInitialMessage.tsx'
 import SearchDancesResultsTable from '#/components/copperKnob/SearchDancesResultsTable/SearchDancesResultsTable.tsx'
 import ErrorAlert from '#/components/shared/ErrorAlert/ErrorAlert.tsx'
+import LoadingSpinner from '#/components/shared/LoadingSpinner/LoadingSpinner.tsx'
 import RouteErrorComponent from '#/components/shared/RouteErrorComponent/RouteErrorComponent.tsx'
 import { searchCopperKnobQueryOptions } from '#/queries/copperKnob.ts'
-import {
-  Surface,
-  SearchField,
-  Label,
-  Alert,
-  ProgressCircle,
-} from '@heroui/react'
+import { SearchField, Label } from '@heroui/react'
 import { useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
@@ -38,6 +33,8 @@ function Home() {
 
   const shouldShowInitialMessage =
     !dances && !error && !isLoading && !isFetching
+
+  const shouldShowLoadingSpinner = isLoading || isFetching
   return (
     <div className="p-8 flex flex-col gap-8">
       <h1 className="text-4xl font-bold">Add Dances From Copper Knob</h1>
@@ -55,16 +52,7 @@ function Home() {
         </SearchField.Group>
       </SearchField>
 
-      {(isLoading || isFetching) && (
-        <div className="max-w-150 mx-auto py-16">
-          <ProgressCircle aria-label="Loading" isIndeterminate>
-            <ProgressCircle.Track>
-              <ProgressCircle.TrackCircle />
-              <ProgressCircle.FillCircle />
-            </ProgressCircle.Track>
-          </ProgressCircle>
-        </div>
-      )}
+      {shouldShowLoadingSpinner && <LoadingSpinner />}
 
       {error && (
         <div className="max-w-150 mx-auto py-16">
