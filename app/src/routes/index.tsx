@@ -1,3 +1,4 @@
+import RouteErrorComponent from '#/components/shared/RouteErrorComponent/RouteErrorComponent.tsx'
 import { searchCopperKnobQueryOptions } from '#/queries/copperKnob.ts'
 import PlusIcon from '@heroicons/react/24/solid/esm/PlusIcon'
 import {
@@ -13,26 +14,12 @@ import { useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 
-// TODO: move this to its own new route not on the home route and break up the components to make more sense
 // TODO: and test it!
 // TODO: make a11y
+// TODO add storybook
 export const Route = createFileRoute('/')({
   component: Home,
-  errorComponent: () => (
-    <div className="w-screen h-screen flex flex-col justify-center items-center">
-      <Alert className="max-w-150" status="danger">
-        <Alert.Indicator />
-        <Alert.Content>
-          <Alert.Title>
-            Oops! Something went wrong rendering this page.{' '}
-          </Alert.Title>
-          <Alert.Description>
-            Please refresh the page and try again.
-          </Alert.Description>
-        </Alert.Content>
-      </Alert>
-    </div>
-  ),
+  errorComponent: RouteErrorComponent,
 })
 
 function Home() {
@@ -46,7 +33,7 @@ function Home() {
   } = useQuery(searchCopperKnobQueryOptions(searchTerm))
   return (
     <div className="p-8 flex flex-col gap-8">
-      <h1 className="text-4xl font-bold">Add Songs From Copper Knob</h1>
+      <h1 className="text-4xl font-bold">Add Dances From Copper Knob</h1>
 
       <SearchField
         name="search"
