@@ -1,9 +1,7 @@
+import SearchDancesResultsTable from '#/components/copperKnob/SearchDancesResultsTable/SearchDancesResultsTable.tsx'
 import RouteErrorComponent from '#/components/shared/RouteErrorComponent/RouteErrorComponent.tsx'
 import { searchCopperKnobQueryOptions } from '#/queries/copperKnob.ts'
-import PlusIcon from '@heroicons/react/24/solid/esm/PlusIcon'
 import {
-  Button,
-  Table,
   Surface,
   SearchField,
   Label,
@@ -31,6 +29,8 @@ function Home() {
     isFetching,
     isSuccess,
   } = useQuery(searchCopperKnobQueryOptions(searchTerm))
+
+  const shouldShowSearchResults = dances && dances.length > 0 && !isFetching
   return (
     <div className="p-8 flex flex-col gap-8">
       <h1 className="text-4xl font-bold">Add Dances From Copper Knob</h1>
@@ -95,56 +95,8 @@ function Home() {
           </Alert.Content>
         </Alert>
       )}
-      {/* TODO: add song and level to this table
-          TODO: make whole row clickable
-          TODO: link should be an icon button
-        */}
-      {Boolean(dances?.length) && !isFetching && (
-        <Table>
-          <Table.ScrollContainer>
-            <Table.Content aria-label="Team members" className="min-w-150">
-              <Table.Header>
-                <Table.Column isRowHeader>Dance Name</Table.Column>
-                <Table.Column>Choreographer</Table.Column>
-                <Table.Column>Link</Table.Column>
-                <Table.Column>Actions</Table.Column>
-              </Table.Header>
-              <Table.Body>
-                {dances?.map((dance) => {
-                  return (
-                    <Table.Row key={dance.url}>
-                      <Table.Cell>{dance.title}</Table.Cell>
-                      <Table.Cell>
-                        {dance.choreographer} | {dance.country} | {dance.date}
-                      </Table.Cell>
-                      <Table.Cell>
-                        <a
-                          className="underline"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          href={dance.url}
-                        >
-                          Cooper Knob
-                        </a>
-                      </Table.Cell>
-                      <Table.Cell>
-                        <Button
-                          isIconOnly
-                          aria-label="Add to library"
-                          size="sm"
-                          variant="primary"
-                        >
-                          <PlusIcon />
-                        </Button>{' '}
-                      </Table.Cell>
-                    </Table.Row>
-                  )
-                })}
-              </Table.Body>
-            </Table.Content>
-          </Table.ScrollContainer>
-        </Table>
-      )}
+
+      {shouldShowSearchResults && <SearchDancesResultsTable dances={dances} />}
     </div>
   )
 }
