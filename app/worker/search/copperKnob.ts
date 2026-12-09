@@ -7,11 +7,11 @@ const CopperKnobDance = z.object({
   title: z.string(),
   url: z.url(),
   choreographer: z.string(),
-  country: z.string(),
-  date: z.string(),
+  country: z.string().nullable(),
+  date: z.string().nullable(),
 })
 
-
+type CopperKnobDance = z.infer<typeof CopperKnobDance>
 
 const copperKnob = async (searchQuery: string): Promise<CopperKnobDance[]> => {
   // TODO add an abort signal timeout
