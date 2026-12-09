@@ -11,8 +11,6 @@ export const Route = createFileRoute('/')({ component: Home })
 function Home() {
   const [searchTerm, setSearchTerm] = useState('')
 
-  // TODO: query tuning Query tuning — retry (don’t retry 4xx), staleTime, placeholderData: keepPreviousData. Separate from debouncing.
-  // TODO: query options colocation when this moves
   const { data: dances } = useQuery(searchCopperKnobQueryOptions(searchTerm))
   // TODO: show the error state
   // TODO: show is pending and is loading states
