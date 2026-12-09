@@ -8,10 +8,10 @@
     // TODO: add a "#shared/*" alias (here, in tsconfig.worker.json and in
     // package.json "imports") so both halves stop importing '../../shared/types'
     "paths": {
-      "#/*": ["./src/*"],
+      "#/*": ["./src/*"]
     },
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "types": ["vite/client"],
+    "types": ["vite/client", "jest", "@testing-library/jest-dom"],
 
     /* Bundler mode */
     "composite": true,
@@ -27,6 +27,6 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true,
-  },
+    "noUncheckedSideEffectImports": true
+  }
 }
