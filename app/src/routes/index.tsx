@@ -1,21 +1,34 @@
 import { searchCopperKnobQueryOptions } from '#/queries/copperKnob.ts'
-import { PlusIcon } from '@heroicons/react/24/solid/esm/index'
-import { Button, Table, Surface, SearchField, Label } from '@heroui/react'
+import PlusIcon from '@heroicons/react/24/solid/esm/PlusIcon'
+import {
+  Button,
+  Table,
+  Surface,
+  SearchField,
+  Label,
+  Alert,
+  ProgressCircle,
+} from '@heroui/react'
 import { useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 
 // TODO: add errorcomponent
+// TODO: move this to its own new route not on the home route and break up the components to make more sense
+// TODO: and test it!
+// TODO: make a11y
 export const Route = createFileRoute('/')({ component: Home })
 
 function Home() {
   const [searchTerm, setSearchTerm] = useState('')
 
-  const { data: dances } = useQuery(searchCopperKnobQueryOptions(searchTerm))
-  // TODO: show the error state
-  // TODO: show is pending and is loading states
-  // TODO: distinguish "nothing searched yet" from "search returned 0 dances".
-  // Right now both render an empty <ul>, as does a broken scraper selector
+  const {
+    data: dances,
+    error,
+    isLoading,
+    isFetching,
+    isSuccess,
+  } = useQuery(searchCopperKnobQueryOptions(searchTerm))
 
   return (
     <div className="p-8 flex flex-col gap-8">
@@ -34,9 +47,35 @@ function Home() {
         </SearchField.Group>
       </SearchField>
 
-      {!dances && (
+      {(isLoading || isFetching) && (
+        <div className="max-w-150 mx-auto py-16">
+          <ProgressCircle aria-label="Loading" isIndeterminate>
+            <ProgressCircle.Track>
+              <ProgressCircle.TrackCircle />
+              <ProgressCircle.FillCircle />
+            </ProgressCircle.Track>
+          </ProgressCircle>
+        </div>
+      )}
+
+      {error && (
+        <div className="max-w-150 mx-auto py-16">
+          <Alert status="danger">
+            <Alert.Indicator />
+            <Alert.Content>
+              <Alert.Title>Unable to connect to Copper Knob</Alert.Title>
+              <Alert.Description>
+                We cannot search Copper Knob right now. Please wait a few
+                minutes, refresh the page, and try again.
+              </Alert.Description>
+            </Alert.Content>
+          </Alert>
+        </div>
+      )}
+
+      {!dances && !error && !isLoading && !isFetching && (
         <Surface
-          className="flex min-w-[320px] flex-col gap-3 rounded-3xl p-6"
+          className="flex flex-col gap-3 rounded-3xl p-6"
           variant="default"
         >
           <h3 className="text-base font-semibold text-foreground">
@@ -47,7 +86,19 @@ function Home() {
           </p>
         </Surface>
       )}
-      {dances && (
+      {Boolean(!dances?.length) && isSuccess && !isFetching && (
+        <Alert status="danger">
+          <Alert.Indicator />
+          <Alert.Content>
+            <Alert.Title>No dances match your search term.</Alert.Title>
+          </Alert.Content>
+        </Alert>
+      )}
+      {/* TODO: add song and level to this table
+          TODO: make whole row clickable
+          TODO: link should be an icon button
+        */}
+      {Boolean(dances?.length) && !isFetching && (
         <Table>
           <Table.ScrollContainer>
             <Table.Content aria-label="Team members" className="min-w-150">
