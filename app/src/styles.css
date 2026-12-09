@@ -90,6 +90,8 @@
   --surface-tertiary-foreground: oklch(99.11% 0.012 25.83);
   --warning: oklch(82.03% 0.1421 48.98);
   --warning-foreground: oklch(21.03% 0.0059 48.98);
+  --font-figtree:
+    'Figtree Variable', 'Figtree', ui-sans-serif, system-ui, sans-serif;
 }
 
 * {
