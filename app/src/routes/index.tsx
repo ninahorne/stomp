@@ -13,15 +13,30 @@ import { useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 
-// TODO: add errorcomponent
 // TODO: move this to its own new route not on the home route and break up the components to make more sense
 // TODO: and test it!
 // TODO: make a11y
-export const Route = createFileRoute('/')({ component: Home })
+export const Route = createFileRoute('/')({
+  component: Home,
+  errorComponent: () => (
+    <div className="w-screen h-screen flex flex-col justify-center items-center">
+      <Alert className="max-w-150" status="danger">
+        <Alert.Indicator />
+        <Alert.Content>
+          <Alert.Title>
+            Oops! Something went wrong rendering this page.{' '}
+          </Alert.Title>
+          <Alert.Description>
+            Please refresh the page and try again.
+          </Alert.Description>
+        </Alert.Content>
+      </Alert>
+    </div>
+  ),
+})
 
 function Home() {
   const [searchTerm, setSearchTerm] = useState('')
-
   const {
     data: dances,
     error,
@@ -29,7 +44,7 @@ function Home() {
     isFetching,
     isSuccess,
   } = useQuery(searchCopperKnobQueryOptions(searchTerm))
-
+  oops
   return (
     <div className="p-8 flex flex-col gap-8">
       <h1 className="text-4xl font-bold">Add Songs From Copper Knob</h1>
@@ -109,7 +124,7 @@ function Home() {
                 <Table.Column>Actions</Table.Column>
               </Table.Header>
               <Table.Body>
-                {dances.map((dance) => {
+                {dances?.map((dance) => {
                   return (
                     <Table.Row key={dance.url}>
                       <Table.Cell>{dance.title}</Table.Cell>
