@@ -34,6 +34,12 @@ Don't import `worker/` code from `src/` or the reverse. Share types by duplicati
 - Data fetching: TanStack Query (`useQuery`) against `/api/...`.
 - `VITE_*` env vars are baked into the public JS bundle: never put secrets in them.
 
+## Tests
+
+- Jest (jsdom) + React Testing Library, transformed by `@swc/jest`. Config: `jest.config.js`; global setup (jest-dom matchers): `src/test/setup.ts`.
+- `pnpm test` / `pnpm test:watch`. Both set `NODE_OPTIONS=--experimental-vm-modules`: Jest runs in ESM mode because the app and its deps (`@heroui/react`) are ESM-only.
+- Tests live next to the component as `src/**/<Name>.test.tsx` (scaffolded by `pnpm new:component`). Import with the file extension (`./Button.tsx`) or the `#/` alias.
+
 ## Database (D1 + Drizzle)
 
 - Schema lives in `worker/db/schema.ts`. Query with `drizzle(c.env.DB)` from `drizzle-orm/d1`. Drizzle is 1.0: `drizzle()` takes no `schema` option.
