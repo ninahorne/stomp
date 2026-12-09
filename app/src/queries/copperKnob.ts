@@ -1,24 +1,39 @@
-import type { SearchCopperKnobResult } from '../../shared/types'
+import * as z from 'zod'
+import { queryOptions } from '@tanstack/react-query'
+import { api } from './honoClient'
+import type { InferResponseType } from 'hono'
+import { timeoutSignal } from './withTimeout'
 
-const copperKnob = async (
+const MIN_LENGTH = 3
+const MAX_LENGTH = 500
+
+const SearchCopperKnobSearchTerm = z.string().min(MIN_LENGTH).max(MAX_LENGTH)
+
+const search = api.search.copper_knob[':search_term'].$get
+
+export type SearchCopperKnobResult = InferResponseType<typeof search, 200>
+
+const fetchSearchCopperKnob = async (
   searchTerm: string,
+  signal: AbortSignal,
 ): Promise<SearchCopperKnobResult> => {
-  // TODO: validate search term for length and type of input using zod
-  const res = await fetch(
-    `/api/search/copper_knob/${encodeURIComponent(searchTerm)}`,
+  SearchCopperKnobSearchTerm.parse(searchTerm)
+  const res = await search(
+    {
+      param: { search_term: encodeURIComponent(searchTerm) },
+    },
+    { init: { signal } },
   )
-  if (!res.ok) {
-    // TODO: read the JSON `{ error }` body the worker's onError handler returns
-    // and use that message instead of throwing away the server's explanation
-    throw new Error(
-      `Error scraping copper knob: ${res.status} ${res.statusText}`,
-    )
-  }
-
-  const json: unknown = await res.json()
-  // TODO: Validate the result. zod?
-  return json as SearchCopperKnobResult
+  return res.json()
 }
-// TODO: rename to fetchCopperKnobSearch. worker/search/copperKnob.ts is also
-// named copperKnob, so the two are indistinguishable at the call site
-export default copperKnob
+
+const searchCopperKnobQueryOptions = (searchTerm: string) =>
+  queryOptions({
+    queryKey: ['copper-knob', 'search', searchTerm],
+    queryFn: async ({ signal }) => {
+      return fetchSearchCopperKnob(searchTerm, timeoutSignal(signal))
+    },
+    enabled: !!searchTerm,
+  })
+
+export { searchCopperKnobQueryOptions }

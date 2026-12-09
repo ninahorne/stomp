@@ -1,11 +1,19 @@
 import * as cheerio from 'cheerio'
-import type { SearchCopperKnobResult } from '../../shared/types'
+import * as z from 'zod'
 
 const COPPER_KNOB_BASE_URL = 'https://www.copperknob.co.uk'
 
-const copperKnob = async (
-  searchQuery: string,
-): Promise<SearchCopperKnobResult> => {
+const CopperKnobDance = z.object({
+  title: z.string(),
+  url: z.url(),
+  choreographer: z.string(),
+  country: z.string(),
+  date: z.string(),
+})
+
+
+
+const copperKnob = async (searchQuery: string): Promise<CopperKnobDance[]> => {
   // TODO add an abort signal timeout
   // TODO zod to validate this search term
   // TODO: add caching = cache api or kv

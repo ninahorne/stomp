@@ -1,4 +1,4 @@
-import copperKnob from '#/queries/copperKnob.ts'
+import { searchCopperKnobQueryOptions } from '#/queries/copperKnob.ts'
 import { PlusIcon } from '@heroicons/react/24/solid/esm/index'
 import { Button, Table, Surface, SearchField, Label } from '@heroui/react'
 import { useQuery } from '@tanstack/react-query'
@@ -11,16 +11,9 @@ export const Route = createFileRoute('/')({ component: Home })
 function Home() {
   const [searchTerm, setSearchTerm] = useState('')
 
-  // TODO set a timeout on this. maybe a helper hook
   // TODO: query tuning Query tuning — retry (don’t retry 4xx), staleTime, placeholderData: keepPreviousData. Separate from debouncing.
   // TODO: query options colocation when this moves
-  const { data: dances } = useQuery({
-    queryKey: ['search', 'copper knob', searchTerm],
-    queryFn: async () => {
-      return copperKnob(searchTerm)
-    },
-    enabled: !!searchTerm,
-  })
+  const { data: dances } = useQuery(searchCopperKnobQueryOptions(searchTerm))
   // TODO: show the error state
   // TODO: show is pending and is loading states
   // TODO: distinguish "nothing searched yet" from "search returned 0 dances".

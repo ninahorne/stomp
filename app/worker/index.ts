@@ -5,19 +5,18 @@ import copperKnob from './search/copperKnob.ts'
 
 // Every route here lives under /api. All other paths are served
 // from the React app's static files (see cloudflare.config.ts).
-const app = new Hono<{ Bindings: Env }>().basePath('/api')
-
 // TODO: split these up and import with app.route
-app.get('/library', async (c) => {
-  // TODO: move this to middleware
-  const db = drizzle(c.env.DB)
-  return c.json(await db.select().from(dances).all())
-})
-
-app.get('/search/copper_knob/:search_term', async (c) => {
-  const { search_term } = c.req.param()
-  return c.json(await copperKnob(search_term))
-})
+const app = new Hono<{ Bindings: Env }>()
+  .basePath('/api')
+  .get('/library', async (c) => {
+    // TODO: move this to middleware
+    const db = drizzle(c.env.DB)
+    return c.json(await db.select().from(dances).all(), 200)
+  })
+  .get('/search/copper_knob/:search_term', async (c) => {
+    const { search_term } = c.req.param()
+    return c.json(await copperKnob(search_term))
+  })
 
 // TODO: add 500 error handler
 // TODO: add 404 error
@@ -30,3 +29,4 @@ app.get('/search/copper_knob/:search_term', async (c) => {
 // TODO: move these project-wide TODOs somewhere better than this file
 
 export default app
+export type AppType = typeof app
