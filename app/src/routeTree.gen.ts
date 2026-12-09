@@ -10,43 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as DancesRouteImport } from './routes/dances'
+import { Route as DancesSearchRouteImport } from './routes/dances_.search'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DancesRoute = DancesRouteImport.update({
-  id: '/dances',
-  path: '/dances',
+const DancesSearchRoute = DancesSearchRouteImport.update({
+  id: '/dances_/search',
+  path: '/dances/search',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/dances': typeof DancesRoute
+  '/dances/search': typeof DancesSearchRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/dances': typeof DancesRoute
+  '/dances/search': typeof DancesSearchRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/dances': typeof DancesRoute
+  '/dances_/search': typeof DancesSearchRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dances'
+  fullPaths: '/' | '/dances/search'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dances'
-  id: '__root__' | '/' | '/dances'
+  to: '/' | '/dances/search'
+  id: '__root__' | '/' | '/dances_/search'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  DancesRoute: typeof DancesRoute
+  DancesSearchRoute: typeof DancesSearchRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,11 +58,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dances': {
-      id: '/dances'
-      path: '/dances'
-      fullPath: '/dances'
-      preLoaderRoute: typeof DancesRouteImport
+    '/dances_/search': {
+      id: '/dances_/search'
+      path: '/dances/search'
+      fullPath: '/dances/search'
+      preLoaderRoute: typeof DancesSearchRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -70,7 +70,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  DancesRoute: DancesRoute,
+  DancesSearchRoute: DancesSearchRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

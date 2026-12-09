@@ -9,7 +9,7 @@ import { useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 
-export const Route = createFileRoute('/dances')({
+export const Route = createFileRoute('/dances_/search')({
   component: RouteComponent,
   errorComponent: RouteErrorComponent,
 })
