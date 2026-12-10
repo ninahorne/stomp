@@ -18,6 +18,9 @@ export default defineConfig({
         name: 'stomp',
         id: '6190a1a6-06c4-4806-b0d8-a302c6fc03e6',
       }),
+      SEARCH_CACHE: bindings.kv({
+        id: 'dcf3764dbe2743faa805b82bdea57ea2',
+      }),
     },
   },
 })
