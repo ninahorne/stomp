@@ -17,6 +17,8 @@
     "migrate:remote": "wrangler d1 migrations apply stomp --remote",
     "generate-routes": "tsr generate",
     "new:component": "node scripts/new-component.mjs",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
     "test": "NODE_OPTIONS=--experimental-vm-modules jest",
     "test:watch": "NODE_OPTIONS=--experimental-vm-modules jest --watch",
     "lint": "eslint",
@@ -44,6 +46,9 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.0.0-rc.0",
     "@hono/cli": "^1.0.0",
+    "@storybook/addon-a11y": "^11.0.3",
+    "@storybook/addon-docs": "^11.0.3",
+    "@storybook/react-vite": "^11.0.3",
     "@swc/core": "^1.16.30",
     "@swc/jest": "^0.2.39",
     "@tanstack/devtools-vite": "0.8.7",
@@ -65,6 +70,7 @@
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "prettier": "^3.8.1",
+    "storybook": "^11.0.3",
     "typescript": "^6.0.2",
     "vite": "^8.3.0",
     "wrangler": "^4.171.1"

@@ -34,6 +34,13 @@ Don't import `worker/` code from `src/` or the reverse. Share types by duplicati
 - Data fetching: TanStack Query (`useQuery`) against `/api/...`.
 - `VITE_*` env vars are baked into the public JS bundle: never put secrets in them.
 
+## Storybook
+
+- Storybook 11 with `@storybook/react-vite`, plus the docs and a11y addons. Config: `.storybook/main.ts` and `.storybook/preview.ts` (loads Figtree + `src/styles.css`, so stories get the real theme).
+- `pnpm storybook` (dev, port 6006, for humans) and `pnpm build-storybook` (writes `storybook-static/`, gitignored — use this to verify).
+- Storybook reuses `vite.config.ts` but `viteFinal` strips the Cloudflare, TanStack Router and devtools plugins: only `src/` components are rendered, there is no Worker.
+- Stories live next to the component as `src/**/<Name>.stories.tsx` (scaffolded by `pnpm new:component`), titled `<group>/<Name>`.
+
 ## Tests
 
 - Jest (jsdom) + React Testing Library, transformed by `@swc/jest`. Config: `jest.config.js`; global setup (jest-dom matchers): `src/test/setup.ts`.
