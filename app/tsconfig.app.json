@@ -1,5 +1,11 @@
 {
-  "include": ["src", "vite.config.ts", "vitest.config.ts", "shared", ".storybook/**/*.ts"],
+  "include": [
+    "src",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "shared",
+    ".storybook/**/*.ts",
+  ],
   "references": [{ "path": "./tsconfig.worker.json" }],
   "compilerOptions": {
     "target": "ES2022",
@@ -8,7 +14,7 @@
     // TODO: add a "#shared/*" alias (here, in tsconfig.worker.json and in
     // package.json "imports") so both halves stop importing '../../shared/types'
     "paths": {
-      "#/*": ["./src/*"]
+      "#/*": ["./src/*"],
     },
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["vite/client", "vitest/globals"],
@@ -27,6 +33,6 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true
-  }
+    "noUncheckedSideEffectImports": true,
+  },
 }
