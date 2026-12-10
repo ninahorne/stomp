@@ -43,8 +43,8 @@ Don't import `worker/` code from `src/` or the reverse. Share types by duplicati
 
 ## Tests
 
-- Jest (jsdom) + React Testing Library, transformed by `@swc/jest`. Config: `jest.config.js`; global setup (jest-dom matchers): `src/test/setup.ts`.
-- `pnpm test` / `pnpm test:watch`. Both set `NODE_OPTIONS=--experimental-vm-modules`: Jest runs in ESM mode because the app and its deps (`@heroui/react`) are ESM-only.
+- Vitest (jsdom) + React Testing Library. Config: `vitest.config.ts` (separate from `vite.config.ts`, because the Cloudflare plugin can't run under Vitest); global setup (jest-dom matchers): `src/test/setup.ts`.
+- `pnpm test` (single run) / `pnpm test:watch`. `describe`/`it`/`expect`/`vi` are globals; mock modules with `vi.mock` + `vi.mocked`.
 - Tests live next to the component as `src/**/<Name>.test.tsx` (scaffolded by `pnpm new:component`). Import with the file extension (`./Button.tsx`) or the `#/` alias.
 
 ## Database (D1 + Drizzle)

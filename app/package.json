@@ -19,8 +19,8 @@
     "new:component": "node scripts/new-component.mjs",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "test": "NODE_OPTIONS=--experimental-vm-modules jest",
-    "test:watch": "NODE_OPTIONS=--experimental-vm-modules jest --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "lint": "eslint",
     "format": "prettier --write . && eslint --fix",
     "check": "prettier --check ."
@@ -49,8 +49,6 @@
     "@storybook/addon-a11y": "^11.0.3",
     "@storybook/addon-docs": "^11.0.3",
     "@storybook/react-vite": "^11.0.3",
-    "@swc/core": "^1.16.30",
-    "@swc/jest": "^0.2.39",
     "@tanstack/devtools-vite": "0.8.7",
     "@tanstack/eslint-config": "0.5.0",
     "@tanstack/router-cli": "^1.132.0",
@@ -59,7 +57,6 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.14",
-    "@types/jest": "^30.0.0",
     "@types/node": "^22.10.2",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
@@ -67,12 +64,12 @@
     "cf": "^1.0.0-rc.9",
     "drizzle-kit": "1.0.0-rc.6",
     "eslint": "^9.20.0",
-    "jest": "^30.5.2",
-    "jest-environment-jsdom": "^30.5.2",
+    "jsdom": "^31.0.1",
     "prettier": "^3.8.1",
     "storybook": "^11.0.3",
     "typescript": "^6.0.2",
     "vite": "^8.3.0",
+    "vitest": "^5.1.2",
     "wrangler": "^4.171.1"
   }
 }

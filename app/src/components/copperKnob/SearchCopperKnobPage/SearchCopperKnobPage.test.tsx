@@ -1,28 +1,28 @@
-import { jest } from '@jest/globals'
 import { render, screen } from '@testing-library/react'
-import SearchCopperKnobPage from './SearchCopperKnobPage'
 import { useQuery } from '@tanstack/react-query'
 import type { UseQueryResult } from '@tanstack/react-query'
+import SearchCopperKnobPage from './SearchCopperKnobPage.tsx'
 
-jest.mock('@tanstack/react-query', () => ({
-  useQuery: jest.fn(),
+vi.mock('@tanstack/react-query', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@tanstack/react-query')>()),
+  useQuery: vi.fn(),
 }))
 
-const mockUseQuery = jest.mocked(useQuery)
+const mockUseQuery = vi.mocked(useQuery)
+
 function mockQueryResult<T>(overrides: Partial<UseQueryResult<T>>) {
   return overrides as unknown as UseQueryResult<T>
 }
-
-console.log('mocked?', jest.isMockFunction(useQuery))
 
 describe('SearchCopperKnobPage', () => {
   beforeEach(() => {
     mockUseQuery.mockReturnValue(
       mockQueryResult({
-        data: [],
-        isLoading: false,
-        isError: false,
+        data: undefined,
         error: null,
+        isLoading: false,
+        isFetching: false,
+        isSuccess: false,
       }),
     )
   })
