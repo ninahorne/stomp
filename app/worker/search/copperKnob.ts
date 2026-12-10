@@ -53,9 +53,13 @@ const copperKnob = async (searchQuery: string): Promise<CopperKnobDance[]> => {
         .replace(/\s+/g, ' ')
         .trim()
 
-      // CopperKnob's hrefs are relative, so they need the base URL to resolve.
-      // Skip the row rather than defaulting: `new URL('')` throws, and a
-      // default would give every broken row the same url (a duplicate React key).
+      const text = $(el).find('p.listIcons').text().replace(/\s+/g, ' ').trim()
+
+      const level = text.match(/Wall\s+(.+?)\s+Music:/)?.[1]
+
+      const music = text.match(/Music:\s*(.+)$/)?.[1]
+      const [, song, artist] = music?.match(/^(.*)\s+-\s+(.*)$/) ?? []
+
       const href = link.attr('href')
       if (!href || !title) {
         return null
@@ -71,6 +75,9 @@ const copperKnob = async (searchQuery: string): Promise<CopperKnobDance[]> => {
         choreographer,
         country,
         date,
+        level,
+        song,
+        artist,
       }
     })
 
