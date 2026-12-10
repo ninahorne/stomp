@@ -4,8 +4,8 @@ import getLibrary from './routes/getLibrary'
 
 const app = new Hono<{ Bindings: Env }>()
   .basePath('/api')
-  .route('/library', getLibrary)
-  .route('/search/copper_knob/:search_term', searchCopperKnob)
+  .route('/', getLibrary)
+  .route('/', searchCopperKnob)
 
 // TODO: add 500 error handler
 // TODO: add 404 error

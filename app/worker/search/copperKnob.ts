@@ -1,43 +1,16 @@
 import * as cheerio from 'cheerio'
 import { HTTPException } from 'hono/http-exception'
-import * as z from 'zod'
+import { CopperKnobDance } from '#shared/copperKnob.ts'
 
 const COPPER_KNOB_BASE_URL = 'https://www.copperknob.co.uk'
 
-const CopperKnobDance = z.object({
-  title: z.string(),
-  url: z.url(),
-  choreographer: z.string(),
-  country: z.string().nullable(),
-  level: z.string().nullable(),
-  song: z.string().nullable(),
-  artist: z.string().nullable(),
-  date: z.string().nullable(),
-})
-
-type CopperKnobDance = z.infer<typeof CopperKnobDance>
-
-const MIN_LENGTH = 3
-const MAX_LENGTH = 500
 const ABORT_SIGNAL_MS = 5000
-const CACHE_TTL_SECONDS = 60 * 60 * 24 // 1 day
-
-const SearchCopperKnobSearchTerm = z
-  .string()
-  .trim()
-  .min(MIN_LENGTH)
-  .max(MAX_LENGTH)
+const CACHE_TTL_SECONDS = 60 * 60 * 24
 
 const copperKnob = async (
-  searchTerm: string,
+  term: string,
   kv: KVNamespace,
 ): Promise<CopperKnobDance[]> => {
-  const parsed = SearchCopperKnobSearchTerm.safeParse(searchTerm)
-  if (!parsed.success) {
-    throw new HTTPException(400, { message: 'Invalid search term' })
-  }
-
-  const term = parsed.data
   const cacheKey = `copperknob:search:${term.toLowerCase()}`
 
   const cached = await kv.get<CopperKnobDance[]>(cacheKey, 'json')
@@ -66,7 +39,16 @@ const copperKnob = async (
     throw new HTTPException(502, { message: `Upstream returned ${res.status}` })
   }
 
-  const dances = parseDances(await res.text())
+  const parsedDances = CopperKnobDance.array().safeParse(
+    parseDances(await res.text()),
+  )
+  if (!parsedDances.success) {
+    throw new HTTPException(502, {
+      message: 'Unexpected upstream response',
+      cause: parsedDances.error,
+    })
+  }
+  const dances = parsedDances.data
 
   await kv.put(cacheKey, JSON.stringify(dances), {
     expirationTtl: CACHE_TTL_SECONDS,

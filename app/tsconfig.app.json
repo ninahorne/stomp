@@ -11,8 +11,6 @@
     "target": "ES2022",
     "jsx": "react-jsx",
     "module": "ESNext",
-    // TODO: add a "#shared/*" alias (here, in tsconfig.worker.json and in
-    // package.json "imports") so both halves stop importing '../../shared/types'
     "paths": {
       "#/*": ["./src/*"],
     },

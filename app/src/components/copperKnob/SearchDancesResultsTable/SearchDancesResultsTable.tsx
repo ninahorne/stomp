@@ -1,10 +1,10 @@
-import type { SearchCopperKnobResult } from '#/queries/copperKnob.ts'
+import type { CopperKnobDance } from '#shared/copperKnob.ts'
 import { PlusIcon, ArrowTopRightOnSquareIcon } from '@heroicons/react/24/solid'
 import { Button, Table, Tooltip } from '@heroui/react'
 import { buttonVariants } from '@heroui/styles'
 
 type SearchDancesResultsTableProps = {
-  dances: SearchCopperKnobResult
+  dances: CopperKnobDance[]
 }
 
 const SearchDancesResultsTable = ({
@@ -32,7 +32,7 @@ const SearchDancesResultsTable = ({
             <Table.Column>Actions</Table.Column>
           </Table.Header>
           <Table.Body>
-            {dances?.map((dance: SearchCopperKnobResult) => {
+            {dances?.map((dance) => {
               return (
                 <Table.Row key={dance.url}>
                   <Table.Cell>{dance.title}</Table.Cell>

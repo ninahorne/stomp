@@ -3,12 +3,12 @@ import { keepPreviousData, queryOptions } from '@tanstack/react-query'
 import { api } from './honoClient'
 import type { InferResponseType } from 'hono'
 import { timeoutSignal } from './withTimeout'
+import {
+  SEARCH_TERM_MIN_LENGTH,
+  SearchCopperKnobParams,
+} from '#shared/copperKnob.ts'
 
-const MIN_LENGTH = 3
-const MAX_LENGTH = 500
 const MAX_RETRIES = 3
-
-const SearchCopperKnobSearchTerm = z.string().min(MIN_LENGTH).max(MAX_LENGTH)
 
 const search = api.search.copper_knob[':search_term'].$get
 
@@ -28,10 +28,12 @@ const fetchSearchCopperKnob = async (
   searchTerm: string,
   signal: AbortSignal,
 ): Promise<SearchCopperKnobResult> => {
-  SearchCopperKnobSearchTerm.parse(searchTerm)
+  const { search_term } = SearchCopperKnobParams.parse({
+    search_term: searchTerm,
+  })
   const res = await search(
     {
-      param: { search_term: encodeURIComponent(searchTerm) },
+      param: { search_term: encodeURIComponent(search_term) },
     },
     { init: { signal } },
   )
@@ -47,7 +49,7 @@ const searchCopperKnobQueryOptions = (searchTerm: string) =>
     queryFn: async ({ signal }) => {
       return fetchSearchCopperKnob(searchTerm, timeoutSignal(signal))
     },
-    enabled: searchTerm.length >= MIN_LENGTH,
+    enabled: searchTerm.trim().length >= SEARCH_TERM_MIN_LENGTH,
     retry: (failureCount, error) => {
       if (error instanceof z.ZodError) return false
       if (
