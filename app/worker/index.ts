@@ -1,15 +1,10 @@
 import { Hono } from 'hono'
-import { drizzle } from 'drizzle-orm/d1'
-import { dances } from './db/schema'
 import searchCopperKnob from './routes/searchCopperKnob'
+import getLibrary from './routes/getLibrary'
 
 const app = new Hono<{ Bindings: Env }>()
   .basePath('/api')
-  .get('/library', async (c) => {
-    // TODO: move this to middleware
-    const db = drizzle(c.env.DB)
-    return c.json(await db.select().from(dances).all(), 200)
-  })
+  .route('/library', getLibrary)
   .route('/search/copper_knob/:search_term', searchCopperKnob)
 
 // TODO: add 500 error handler
