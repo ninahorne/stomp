@@ -1,16 +1,25 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "stomp",
-  "main": "src/index.ts",
-  "compatibility_date": "2024-12-07",
-  "compatibility_flags": ["nodejs_compat"],
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "stomp",
-      "database_id": "6190a1a6-06c4-4806-b0d8-a302c6fc03e6",
-      "migrations_dir": "migrations",
-      "migrations_pattern": "migrations/*/migration.sql",
-    },
-  ],
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "stomp",
+	"main": "src/index.ts",
+	"compatibility_date": "2024-12-07",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "stomp",
+			"database_id": "6190a1a6-06c4-4806-b0d8-a302c6fc03e6",
+			"migrations_dir": "migrations",
+			"migrations_pattern": "migrations/*/migration.sql",
+		},
+	],
+	"kv_namespaces": [
+		{
+			"binding": "SEARCH_CACHE",
+			"id": "dcf3764dbe2743faa805b82bdea57ea2",
+			"remote": true,
+		},
+	],
 }

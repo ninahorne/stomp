@@ -15,7 +15,7 @@ const app = new Hono<{ Bindings: Env }>()
   })
   .get('/search/copper_knob/:search_term', async (c) => {
     const { search_term } = c.req.param()
-    return c.json(await copperKnob(search_term))
+    return c.json(await copperKnob(search_term, c.env.SEARCH_CACHE))
   })
 
 // TODO: add 500 error handler
