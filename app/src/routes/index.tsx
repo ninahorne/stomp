@@ -2,9 +2,6 @@ import RouteErrorComponent from '#/components/shared/RouteErrorComponent/RouteEr
 import { Button, Separator, Typography } from '@heroui/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
-// TODO: and test it!
-// TODO: make a11y
-// TODO add storybook
 export const Route = createFileRoute('/')({
   component: Home,
   errorComponent: RouteErrorComponent,
