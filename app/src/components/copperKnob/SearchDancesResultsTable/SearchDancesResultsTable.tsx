@@ -1,6 +1,5 @@
 import type { SearchCopperKnobResult } from '#/queries/copperKnob.ts'
-import { PlusIcon } from '@heroicons/react/24/solid'
-import { ArrowTopRightOnSquareIcon } from '@heroicons/react/24/solid/esm/index'
+import { PlusIcon, ArrowTopRightOnSquareIcon } from '@heroicons/react/24/solid'
 import { Button, Table, Tooltip } from '@heroui/react'
 import { buttonVariants } from '@heroui/styles'
 
