@@ -32,7 +32,7 @@ const SearchDancesResultsTable = ({
             <Table.Column>Actions</Table.Column>
           </Table.Header>
           <Table.Body>
-            {dances?.map((dance) => {
+            {dances?.map((dance: SearchCopperKnobResult) => {
               return (
                 <Table.Row key={dance.url}>
                   <Table.Cell>{dance.title}</Table.Cell>
