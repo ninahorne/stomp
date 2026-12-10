@@ -9,7 +9,7 @@ type SearchDancesResultsTableProps = {
 const SearchDancesResultsTable = ({
   dances,
 }: SearchDancesResultsTableProps) => {
-  if (!dances.length) null
+  if (!dances.length) return null
   {
     /* TODO: add song and level to this table
       TODO: make whole row clickable
@@ -19,7 +19,10 @@ const SearchDancesResultsTable = ({
   return (
     <Table>
       <Table.ScrollContainer>
-        <Table.Content aria-label="Team members" className="min-w-150">
+        <Table.Content
+          aria-label="Coppper Knob Search Results"
+          className="min-w-150"
+        >
           <Table.Header>
             <Table.Column isRowHeader>Dance Name</Table.Column>
             <Table.Column>Choreographer</Table.Column>
