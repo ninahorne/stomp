@@ -28,6 +28,8 @@ const SearchDancesResultsTable = ({
           <Table.Header>
             <Table.Column isRowHeader>Dance Name</Table.Column>
             <Table.Column>Choreographer</Table.Column>
+            <Table.Column>Level</Table.Column>
+            <Table.Column>Song</Table.Column>
             <Table.Column>Actions</Table.Column>
           </Table.Header>
           <Table.Body>
@@ -37,6 +39,10 @@ const SearchDancesResultsTable = ({
                   <Table.Cell>{dance.title}</Table.Cell>
                   <Table.Cell>
                     {dance.choreographer} | {dance.country} | {dance.date}
+                  </Table.Cell>
+                  <Table.Cell>{dance.level}</Table.Cell>
+                  <Table.Cell>
+                    {dance.song} | {dance.artist}
                   </Table.Cell>
                   <Table.Cell className="flex gap-2">
                     <Tooltip delay={0}>

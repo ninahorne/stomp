@@ -8,6 +8,9 @@ const CopperKnobDance = z.object({
   url: z.url(),
   choreographer: z.string(),
   country: z.string().nullable(),
+  level: z.string().nullable(),
+  song: z.string().nullable(),
+  artist: z.string().nullable(),
   date: z.string().nullable(),
 })
 
@@ -53,12 +56,17 @@ const copperKnob = async (searchQuery: string): Promise<CopperKnobDance[]> => {
         .replace(/\s+/g, ' ')
         .trim()
 
-      const text = $(el).find('p.listIcons').text().replace(/\s+/g, ' ').trim()
+      // .listIcons is a sibling of .listTitle, not a child, so look after the
+      // title first and fall back to the result's container.
+      let icons = row.nextAll('p.listIcons').first()
+      if (!icons.length) icons = row.parent().find('p.listIcons').first()
+      const text = icons.text().replace(/\s+/g, ' ').trim()
 
       const level = text.match(/Wall\s+(.+?)\s+Music:/)?.[1]
 
       const music = text.match(/Music:\s*(.+)$/)?.[1]
-      const [, song, artist] = music?.match(/^(.*)\s+-\s+(.*)$/) ?? []
+      // Split on the last " - " so song titles containing hyphens stay whole.
+      const [, song = music, artist] = music?.match(/^(.*)\s+-\s+(.*)$/) ?? []
 
       const href = link.attr('href')
       if (!href || !title) {
@@ -69,19 +77,22 @@ const copperKnob = async (searchQuery: string): Promise<CopperKnobDance[]> => {
       const choreographer = match?.[1] ?? credit
       const country = match?.[2] ?? null
       const date = match?.[3] ?? null
+
+      console.log({ level, song, artist, text })
       return {
         title,
         url,
         choreographer,
         country,
         date,
-        level,
-        song,
-        artist,
+        level: level ?? null,
+        song: song ?? null,
+        artist: artist ?? null,
       }
     })
+    .filter((dance) => dance !== null)
 
-  return dances.filter((dance) => dance !== null)
+  return dances
 }
 
 export default copperKnob
