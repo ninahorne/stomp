@@ -14,7 +14,6 @@ const SearchDancesResultsTable = ({
   {
     /*
       TODO: make whole row clickable
-      TODO: link should be an icon button
     */
   }
   return (
