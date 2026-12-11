@@ -16,4 +16,5 @@ export const dances = sqliteTable('dances', {
   choreographer: text(),
   songId: int('song_id').references(() => songs.id, { onDelete: 'set null' }),
   level: text().notNull(),
+  demoVideo: text()
 })

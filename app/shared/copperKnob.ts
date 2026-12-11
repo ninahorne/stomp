@@ -1,10 +1,8 @@
 import * as z from 'zod'
+import { SEARCH_TERM_MAX_LENGTH, SEARCH_TERM_MIN_LENGTH } from './consts'
 
 // Shared by the Worker (worker/) and the React app (src/).
 // Keep this file free of DOM and Worker globals: only zod, types and constants.
-
-export const SEARCH_TERM_MIN_LENGTH = 3
-export const SEARCH_TERM_MAX_LENGTH = 500
 
 export const CopperKnobDance = z.object({
   title: z.string(),

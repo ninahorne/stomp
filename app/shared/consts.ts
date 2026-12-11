@@ -1,0 +1,2 @@
+export const SEARCH_TERM_MIN_LENGTH = 3
+export const SEARCH_TERM_MAX_LENGTH = 500
