@@ -5,8 +5,7 @@ import type { InferResponseType } from 'hono'
 import { timeoutSignal } from './withTimeout'
 import { SearchCopperKnobParams } from '#shared/copperKnob.ts'
 import { SEARCH_TERM_MIN_LENGTH } from '#shared/consts.ts'
-
-const MAX_RETRIES = 3
+import retry from './retry'
 
 const search = api.search.copper_knob[':search_term'].$get
 
@@ -48,16 +47,7 @@ const searchCopperKnobQueryOptions = (searchTerm: string) =>
       return fetchSearchCopperKnob(searchTerm, timeoutSignal(signal))
     },
     enabled: searchTerm.trim().length >= SEARCH_TERM_MIN_LENGTH,
-    retry: (failureCount, error) => {
-      if (error instanceof z.ZodError) return false
-      if (
-        error instanceof HttpError &&
-        error.status >= 400 &&
-        error.status < 500
-      )
-        return false
-      return failureCount < MAX_RETRIES
-    },
+    retry: retry,
     staleTime: 5 * 60_000,
     placeholderData: keepPreviousData,
   })
