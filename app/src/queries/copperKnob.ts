@@ -3,10 +3,8 @@ import { keepPreviousData, queryOptions } from '@tanstack/react-query'
 import { api } from './honoClient'
 import type { InferResponseType } from 'hono'
 import { timeoutSignal } from './withTimeout'
-import {
-  SEARCH_TERM_MIN_LENGTH,
-  SearchCopperKnobParams,
-} from '#shared/copperKnob.ts'
+import { SearchCopperKnobParams } from '#shared/copperKnob.ts'
+import { SEARCH_TERM_MIN_LENGTH } from '#shared/consts.ts'
 
 const MAX_RETRIES = 3
 
