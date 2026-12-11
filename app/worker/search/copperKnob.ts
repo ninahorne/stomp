@@ -1,60 +1,28 @@
 import * as cheerio from 'cheerio'
 import { HTTPException } from 'hono/http-exception'
 import { CopperKnobDance } from '#shared/copperKnob.ts'
+import { fetchTextWithCache } from '../lib/fetchWithCache'
 
 const COPPER_KNOB_BASE_URL = 'https://www.copperknob.co.uk'
-
-const ABORT_SIGNAL_MS = 5000
-const CACHE_TTL_SECONDS = 60 * 60 * 24
 
 const copperKnob = async (
   term: string,
   kv: KVNamespace,
 ): Promise<CopperKnobDance[]> => {
   const cacheKey = `copperknob:search:${term.toLowerCase()}`
+  const requestUrl = `${COPPER_KNOB_BASE_URL}/search?Search=${encodeURIComponent(term)}`
 
-  const cached = await kv.get<CopperKnobDance[]>(cacheKey, 'json')
-  if (cached) return cached
+  const resText = await fetchTextWithCache(requestUrl, kv, cacheKey)
 
-  let res: Response
-  try {
-    res = await fetch(
-      `${COPPER_KNOB_BASE_URL}/search?Search=${encodeURIComponent(term)}`,
-      {
-        headers: { 'User-Agent': 'StompScraper/1.0 (nina.horne@hey.com)' },
-        signal: AbortSignal.timeout(ABORT_SIGNAL_MS),
-      },
-    )
-  } catch (err) {
-    if (err instanceof DOMException && err.name === 'TimeoutError') {
-      throw new HTTPException(504, { message: 'Upstream timed out' })
-    }
-    throw new HTTPException(502, {
-      message: 'Upstream fetch failed',
-      cause: err,
-    })
-  }
+  const parsedDances = CopperKnobDance.array().safeParse(parseDances(resText))
 
-  if (!res.ok) {
-    throw new HTTPException(502, { message: `Upstream returned ${res.status}` })
-  }
-
-  const parsedDances = CopperKnobDance.array().safeParse(
-    parseDances(await res.text()),
-  )
   if (!parsedDances.success) {
     throw new HTTPException(502, {
       message: 'Unexpected upstream response',
       cause: parsedDances.error,
     })
   }
-  const dances = parsedDances.data
-
-  await kv.put(cacheKey, JSON.stringify(dances), {
-    expirationTtl: CACHE_TTL_SECONDS,
-  })
-
-  return dances
+  return parsedDances.data
 }
 
 const parseDances = (html: string): CopperKnobDance[] => {
