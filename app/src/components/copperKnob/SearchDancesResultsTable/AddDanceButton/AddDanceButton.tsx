@@ -23,6 +23,8 @@ const AddDanceButton = ({ dance }: AddDanceProps) => {
     ...libraryQueryOptions,
     select: (dances) => dances.some((saved) => saved.url === dance.url),
   })
+
+  
   const {
     mutate: addDanceMutation,
     isPending,
