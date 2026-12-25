@@ -3,7 +3,7 @@ import { api } from './honoClient'
 import retry, { HttpError } from './retry'
 import { timeoutSignal } from './withTimeout'
 
-const getLibrary = api.library.$get
+const getLibrary = api.dances.$get
 
 export const libraryQueryOptions = queryOptions({
   queryKey: ['library'],

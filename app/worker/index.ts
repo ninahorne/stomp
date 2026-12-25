@@ -1,17 +1,13 @@
 import { Hono } from 'hono'
 import searchCopperKnob from './routes/searchCopperKnob'
-import getLibrary from './routes/getLibrary'
+import dancesRoute from './routes/dances'
 import searchMusicbrains from './routes/searchMusicbrains'
-import addDance from './routes/addDance'
-import removeDance from './routes/removeDance'
 
 const app = new Hono<{ Bindings: Env }>()
   .basePath('/api')
-  .route('/', getLibrary)
+  .route('/dances', dancesRoute)
   .route('/', searchCopperKnob)
   .route('/', searchMusicbrains)
-  .route('/', addDance)
-  .route('/', removeDance)
 
 // TODO: add 500 error handler
 // TODO: add 404 error

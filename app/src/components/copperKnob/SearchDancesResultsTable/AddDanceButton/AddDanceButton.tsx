@@ -12,7 +12,7 @@ import {
 import { Button, toast, Tooltip } from '@heroui/react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
-const addDance = api.dances.add.$post
+const addDance = api.dances.$post
 const removeDance = api.dances[':id'].$delete
 
 type AddDanceProps = {
@@ -30,7 +30,7 @@ const AddDanceButton = ({ dance }: AddDanceProps) => {
     mutationFn: async (idToRemove: number | undefined) => {
       const res =
         idToRemove === undefined
-          ? await addDance({ json: { dance } })
+          ? await addDance({ json: dance })
           : await removeDance({ param: { id: String(idToRemove) } })
       if (!res.ok)
         throw new HttpError(res.status, `Library update failed: ${res.status}`)
