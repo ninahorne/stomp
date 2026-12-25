@@ -48,4 +48,4 @@ const searchMusicbrainzQueryOptions = (artist: string, songName: string) =>
     placeholderData: keepPreviousData,
   })
 
-export { searchMusicbrainzQueryOptions }
+export { searchMusicbrainzQueryOptions, fetchSearchMusicbrainz }

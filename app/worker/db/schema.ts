@@ -5,16 +5,17 @@ export const songs = sqliteTable(
   {
     id: int().primaryKey({ autoIncrement: true }),
     artist: text().notNull(),
-    name: text().notNull(),
+    title: text().notNull(),
+    musicBrainsId: text(),
   },
-  (t) => [unique().on(t.artist, t.name)],
+  (t) => [unique().on(t.artist, t.title), unique().on(t.musicBrainsId)],
 )
 
 export const dances = sqliteTable('dances', {
   id: int().primaryKey({ autoIncrement: true }),
-  name: text().notNull(),
+  title: text().notNull(),
   choreographer: text(),
   songId: int('song_id').references(() => songs.id, { onDelete: 'set null' }),
   level: text().notNull(),
-  demoVideo: text()
+  demoVideo: text(),
 })

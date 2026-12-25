@@ -1,6 +1,19 @@
 import * as z from 'zod'
 import { SEARCH_TERM_MAX_LENGTH, SEARCH_TERM_MIN_LENGTH } from './consts'
 
+export const MusicBrainsSearchResponse = z.object({
+  recordings: z.array(
+    z.object({
+      id: z.string(),
+      score: z.int(),
+    }),
+  ),
+})
+
+export type MusicBrainsSearchResponse = z.infer<
+  typeof MusicBrainsSearchResponse
+>
+
 const SearchMusicbrainsArtistTerm = z
   .string()
   .trim()

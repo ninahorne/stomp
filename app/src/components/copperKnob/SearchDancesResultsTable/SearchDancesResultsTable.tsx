@@ -1,7 +1,15 @@
+import { api } from '#/queries/honoClient.ts'
 import type { CopperKnobDance } from '#shared/copperKnob.ts'
-import { PlusIcon, ArrowTopRightOnSquareIcon } from '@heroicons/react/24/solid'
+import {
+  PlusIcon,
+  ArrowTopRightOnSquareIcon,
+  CheckCircleIcon,
+  EllipsisHorizontalCircleIcon,
+} from '@heroicons/react/24/solid'
 import { Button, Table, Tooltip } from '@heroui/react'
 import { buttonVariants } from '@heroui/styles'
+import { useMutation } from '@tanstack/react-query'
+import AddDanceButton from './AddDanceButton/AddDanceButton';
 
 type SearchDancesResultsTableProps = {
   dances: CopperKnobDance[]
@@ -10,6 +18,8 @@ type SearchDancesResultsTableProps = {
 const SearchDancesResultsTable = ({
   dances,
 }: SearchDancesResultsTableProps) => {
+
+
   if (!dances.length) return null
   {
     /*
@@ -64,20 +74,7 @@ const SearchDancesResultsTable = ({
                         <p>Open in Copper Knob</p>
                       </Tooltip.Content>
                     </Tooltip>
-                    {/* TODO: hook up to action */}
-                    <Tooltip delay={0}>
-                      <Button
-                        isIconOnly
-                        aria-label="Add dance to library"
-                        size="sm"
-                        variant="primary"
-                      >
-                        <PlusIcon />
-                      </Button>{' '}
-                      <Tooltip.Content>
-                        <p>Add dance to library</p>
-                      </Tooltip.Content>
-                    </Tooltip>
+                    <AddDanceButton dance={dance} />
                   </Table.Cell>
                 </Table.Row>
               )

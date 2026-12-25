@@ -4,6 +4,7 @@ import ReactDOM from 'react-dom/client'
 import { RouterProvider } from '@tanstack/react-router'
 import { getRouter } from './router'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { Toast } from '@heroui/react'
 
 const router = getRouter()
 
@@ -16,6 +17,7 @@ if (!rootElement.innerHTML) {
   root.render(
     <QueryClientProvider client={queryClient}>
       <RouterProvider router={router} />
+      <Toast.Provider />
     </QueryClientProvider>,
   )
 }
