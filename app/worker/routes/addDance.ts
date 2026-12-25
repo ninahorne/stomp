@@ -25,34 +25,35 @@ const addDance = new Hono<{ Bindings: Env }>()
       return c.json({ error: 'Dance already exists' }, 409)
     }
 
-    let song
+    // CopperKnob doesn't always list a song and artist, so the link is optional
+    let songId: number | null = null
 
-    if (!dance.song || !dance.artist) {
-      return c.json({ error: 'Dance is missing song info' }, 400)
-    }
-
-    song = await db
-      .select()
-      .from(songs)
-      .where(and(eq(songs.title, dance.song), eq(songs.artist, dance.artist)))
-      .get()
-
-    if (!song) {
-      const musicbrainzSong = await musicbrains(
-        dance.song,
-        dance.artist,
-        c.env.SEARCH_CACHE,
-      )
-
-      song = await db
-        .insert(songs)
-        .values({
-          title: dance.song,
-          artist: dance.artist,
-          musicBrainsId: musicbrainzSong.recordings[0].id,
-        })
-        .returning()
+    if (dance.song && dance.artist) {
+      let song = await db
+        .select()
+        .from(songs)
+        .where(and(eq(songs.title, dance.song), eq(songs.artist, dance.artist)))
         .get()
+
+      if (!song) {
+        const musicbrainzSong = await musicbrains(
+          dance.song,
+          dance.artist,
+          c.env.SEARCH_CACHE,
+        )
+
+        song = await db
+          .insert(songs)
+          .values({
+            title: dance.song,
+            artist: dance.artist,
+            musicBrainsId: musicbrainzSong.recordings[0].id,
+          })
+          .returning()
+          .get()
+      }
+
+      songId = song.id
     }
 
     await db.insert(dances).values({
@@ -60,7 +61,7 @@ const addDance = new Hono<{ Bindings: Env }>()
       choreographer: dance.choreographer,
       level: dance.level,
       url: dance.url,
-      songId: song.id,
+      songId,
     })
 
     return c.json(await db.select().from(dances).all(), 200)

@@ -48,7 +48,7 @@ const parseDances = (html: string): CopperKnobDance[] => {
 
       const level = text.match(/Wall\s+(.+?)\s+Music:/)?.[1]
       const music = text.match(/Music:\s*(.+)$/)?.[1]
-      const musicMatch = music?.match(/^(.*)\s+-\s+(.*)$/)
+      const musicMatch = music?.match(/^(.*)\s+[-–—]\s+(.*)$/)
       const song = musicMatch?.[1] ?? music ?? null
       const artist = musicMatch?.[2] ?? null
       const href = link.attr('href')
