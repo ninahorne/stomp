@@ -1,35 +1,53 @@
-import useToast from '#/components/hooks/useToast.ts'
 import { api } from '#/queries/honoClient.ts'
 import type { CopperKnobDance } from '#shared/copperKnob.ts'
 import {
   CheckCircleIcon,
   EllipsisHorizontalCircleIcon,
+  ExclamationCircleIcon,
   PlusIcon,
 } from '@heroicons/react/24/solid'
-import { ExclamationCircleIcon } from '@heroicons/react/24/solid/esm/index'
-import { Button, Tooltip } from '@heroui/react'
+import { Button, toast, Tooltip } from '@heroui/react'
 import { useMutation } from '@tanstack/react-query'
 
 const addDance = api.dances.add.$post
 
-const AddDanceButton = (dance: CopperKnobDance) => {
+type AddDanceProps = {
+  dance: CopperKnobDance
+}
+
+const AddDanceButton = ({ dance }: AddDanceProps) => {
   const {
     mutate: addDanceMutation,
     isPending,
-    isError,
     isSuccess,
   } = useMutation({
     mutationFn: () => {
       return addDance({ json: { dance } })
     },
-  })
-
-  useToast({
-    message: 'Error',
-    description: 'There was an error adding this dance',
-    icon: <ExclamationCircleIcon />,
-    enabled: isError,
-    variant: 'danger',
+    onSuccess: () => {
+      const id = toast('Success!', {
+        actionProps: {
+          children: 'Dismiss',
+          onPress: () => toast.close(id),
+          variant: 'tertiary',
+        },
+        description: `${dance.title} was added to your collection.`,
+        indicator: <CheckCircleIcon />,
+        variant: 'success',
+      })
+    },
+    onError: () => {
+      const id = toast('Error!', {
+        actionProps: {
+          children: 'Dismiss',
+          onPress: () => toast.close(id),
+          variant: 'tertiary',
+        },
+        description: `${dance.title} was not added to your collection`,
+        indicator: <ExclamationCircleIcon />,
+        variant: 'danger',
+      })
+    },
   })
 
   const handleAddDance = async () => {
