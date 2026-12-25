@@ -7,11 +7,13 @@ import {
   EllipsisHorizontalCircleIcon,
   ExclamationCircleIcon,
   PlusIcon,
+  TrashIcon,
 } from '@heroicons/react/24/solid'
 import { Button, toast, Tooltip } from '@heroui/react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 const addDance = api.dances.add.$post
+const removeDance = api.dances[':id'].$delete
 
 type AddDanceProps = {
   dance: CopperKnobDance
@@ -19,68 +21,67 @@ type AddDanceProps = {
 
 const AddDanceButton = ({ dance }: AddDanceProps) => {
   const queryClient = useQueryClient()
-  const { data: isSaved = false } = useQuery({
+  const { data: savedId } = useQuery({
     ...libraryQueryOptions,
-    select: (dances) => dances.some((saved) => saved.url === dance.url),
+    select: (dances) => dances.find((saved) => saved.url === dance.url)?.id,
   })
 
-  
-  const {
-    mutate: addDanceMutation,
-    isPending,
-    isSuccess,
-  } = useMutation({
-    mutationFn: async () => {
-      const res = await addDance({ json: { dance } })
-      if (!res.ok) throw new HttpError(res.status, `Add failed: ${res.status}`)
+  const { mutate: toggleDance, isPending } = useMutation({
+    mutationFn: async (idToRemove: number | undefined) => {
+      const res =
+        idToRemove === undefined
+          ? await addDance({ json: { dance } })
+          : await removeDance({ param: { id: String(idToRemove) } })
+      if (!res.ok)
+        throw new HttpError(res.status, `Library update failed: ${res.status}`)
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: libraryQueryOptions.queryKey })
+    onSuccess: (_data, idToRemove) => {
       const id = toast('Success!', {
         actionProps: {
           children: 'Dismiss',
           onPress: () => toast.close(id),
           variant: 'tertiary',
         },
-        description: `${dance.title} was added to your collection.`,
+        description: `${dance.title} was ${idToRemove === undefined ? 'added to' : 'removed from'} your collection.`,
         indicator: <CheckCircleIcon />,
         variant: 'success',
       })
+      // Returned so the button stays pending until the library has refreshed
+      return queryClient.invalidateQueries({
+        queryKey: libraryQueryOptions.queryKey,
+      })
     },
-    onError: () => {
+    onError: (_error, idToRemove) => {
       const id = toast('Error!', {
         actionProps: {
           children: 'Dismiss',
           onPress: () => toast.close(id),
           variant: 'tertiary',
         },
-        description: `${dance.title} was not added to your collection`,
+        description: `${dance.title} was not ${idToRemove === undefined ? 'added to' : 'removed from'} your collection`,
         indicator: <ExclamationCircleIcon />,
         variant: 'danger',
       })
     },
   })
 
-  const handleAddDance = async () => {
-    addDanceMutation()
-  }
-  const isAdded = isSaved || isSuccess
-  const label = isAdded ? 'Dance is in your library' : 'Add dance to library'
+  const isSaved = savedId !== undefined
+  const label = isSaved ? 'Remove dance from library' : 'Add dance to library'
 
   return (
     <Tooltip delay={0}>
       <Button
         isIconOnly
         aria-label={label}
-        isDisabled={isAdded || isPending}
+        isDisabled={isPending}
         size="sm"
-        variant="primary"
-        onClick={() => handleAddDance()}
+        variant={isSaved ? 'danger' : 'primary'}
+        onClick={() => toggleDance(savedId)}
       >
         {isPending ? (
           <EllipsisHorizontalCircleIcon />
-        ) : isAdded ? (
-          <CheckCircleIcon />
+        ) : isSaved ? (
+          <TrashIcon />
         ) : (
           <PlusIcon />
         )}
