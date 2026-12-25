@@ -1,5 +1,9 @@
 import { render, screen } from '@testing-library/react'
-import { useQuery } from '@tanstack/react-query'
+import {
+  QueryClient,
+  QueryClientProvider,
+  useQuery,
+} from '@tanstack/react-query'
 import type { UseQueryResult } from '@tanstack/react-query'
 import SearchCopperKnobPage from './SearchCopperKnobPage.tsx'
 import testDances from '../SearchDancesResultsTable/types.ts'
@@ -43,7 +47,11 @@ describe('SearchCopperKnobPage', () => {
         isSuccess: true,
       }),
     )
-    render(<SearchCopperKnobPage />)
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <SearchCopperKnobPage />
+      </QueryClientProvider>,
+    )
     expect(screen.getByText(testDances[0].title)).toBeInTheDocument()
     expect(screen.queryByLabelText('Loading')).not.toBeInTheDocument()
   })

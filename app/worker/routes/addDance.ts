@@ -18,7 +18,7 @@ const addDance = new Hono<{ Bindings: Env }>()
     const existingDance = await db
       .select()
       .from(dances)
-      .where(eq(dances.title, dance.title))
+      .where(eq(dances.url, dance.url))
       .get()
 
     if (existingDance) {
@@ -54,6 +54,14 @@ const addDance = new Hono<{ Bindings: Env }>()
         .returning()
         .get()
     }
+
+    await db.insert(dances).values({
+      title: dance.title,
+      choreographer: dance.choreographer,
+      level: dance.level,
+      url: dance.url,
+      songId: song.id,
+    })
 
     return c.json(await db.select().from(dances).all(), 200)
   })
